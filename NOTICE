@@ -1,0 +1,57 @@
+PRAMANA — Cryptographic Resource Estimation & Migration Triage Engine
+Copyright 2026 Aayushman Ghatak
+
+This product includes software developed as part of the PRAMANA project
+(https://github.com/aag-369/PRAMANA).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+--------------------------------------------------------------------------------
+Attribution for the scientific work this software implements
+--------------------------------------------------------------------------------
+
+PRAMANA implements, and reproduces the published resource figures of, constructions
+described in the following works. None of these authors are affiliated with this
+project, and none have endorsed it. Any error in the implementation is the
+implementer's, not theirs.
+
+  Craig Gidney and Martin Ekerå.
+  "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits."
+  arXiv:1905.09749.
+
+  Craig Gidney.
+  "How to factor 2048 bit RSA integers with less than a million noisy qubits."
+  arXiv:2505.15917.
+
+  Martin Roetteler, Michael Naehrig, Krysta M. Svore and Kristin Lauter.
+  "Quantum resource estimates for computing elliptic curve discrete logarithms."
+  arXiv:1706.06752.
+
+  Élie Gouzien, Diego Ruiz, Francois-Marie Le Régent, Jérémie Guillaud and
+  Nicolas Sangouard.
+  "Computing 256-bit elliptic curve logarithm in 9 hours with 126133 cat qubits."
+  arXiv:2302.06639.
+
+  André Schrottenloher.
+  "Quantum circuits for the elliptic curve discrete logarithm problem with a
+  split extended Euclidean algorithm." arXiv:2606.02235.
+
+Further constructions and cost models are credited inline at the point of
+implementation, and every assumption the system makes is catalogued with its
+source in docs/ASSUMPTIONS.md.
+
+--------------------------------------------------------------------------------
+Standards referenced
+--------------------------------------------------------------------------------
+
+NIST IR 8547, NIST CSWP 39, NIST SP 800-208, FIPS 203, FIPS 204, FIPS 205 and
+CNSA 2.0 are United States government publications. PRAMANA cites their clauses;
+it is not endorsed by, and carries no validation from, NIST or the NSA.
+
+--------------------------------------------------------------------------------
+Third-party dependencies
+--------------------------------------------------------------------------------
+
+Rust crates, Python packages and npm packages used by this project remain under
+their own licences. Their manifests are Cargo.toml, backend/pyproject.toml,
+frontend/package.json and site/package.json.

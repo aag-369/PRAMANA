@@ -3,7 +3,8 @@ SHELL := /bin/bash
 
 .PHONY: all test build fmt clippy doc synthesise verify hypothesis spread exposure ecdlp-descent \
 	laws determinism ci \
-	core backend-test serve frontend frontend-dev figure clean bootstrap
+	core backend-test serve frontend frontend-dev figure clean bootstrap \
+	site site-dev
 
 all: test
 
@@ -84,3 +85,10 @@ clippy:
 
 clean:
 	cargo clean
+
+# The showcase site. Node 20+; dependencies are pinned in site/package.json.
+site:
+	cd site && npm install && npm run build
+
+site-dev:
+	cd site && npm install && npm run dev

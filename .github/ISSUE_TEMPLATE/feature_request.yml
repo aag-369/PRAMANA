@@ -1,0 +1,34 @@
+name: Feature or construction request
+description: A capability, architecture or pipeline PRAMANA should support.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What question can you not currently answer?
+      description: >-
+        Describe the gap in terms of a question about an asset, not in terms of an
+        implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: >-
+        For a construction or cost model, the paper. PRAMANA does not implement
+        resource models that cannot be cited.
+      placeholder: "arXiv:…"
+  - type: textarea
+    id: golden
+    attributes:
+      label: Published figures to reproduce
+      description: >-
+        If the paper states resource figures, listing them here means the harness can
+        hold the implementation to them from the first commit.

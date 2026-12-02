@@ -1,0 +1,7 @@
+# Default owner for everything in the repository.
+*       @aag-369
+
+# The estimation path and the evidence for it change together.
+/crates/            @aag-369
+/verification/      @aag-369
+/docs/ASSUMPTIONS.md @aag-369

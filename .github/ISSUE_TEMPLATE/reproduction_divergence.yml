@@ -1,0 +1,68 @@
+name: Reproduction divergence
+description: A figure PRAMANA computes disagrees with a published one.
+labels: ["divergence", "estimation"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This is the most valuable kind of issue this project can receive, and it is
+        treated differently from a bug: a divergence is a result until it is
+        explained. Please bring the construction and the figure, not an impression.
+
+
+        Note that one divergence is **deliberate and known**: Roetteler's absolute
+        Toffoli count reproduces at ratio 0.467, diagnosed in `docs/STATUS.md`. It is
+        kept failing on purpose.
+  - type: input
+    id: paper
+    attributes:
+      label: Paper
+      placeholder: "Gidney 2025, arXiv:2505.15917"
+    validations:
+      required: true
+  - type: input
+    id: quantity
+    attributes:
+      label: Quantity
+      placeholder: "physical qubits for RSA-2048"
+    validations:
+      required: true
+  - type: input
+    id: published
+    attributes:
+      label: Published figure
+      description: With the table, figure or section it comes from.
+      placeholder: "< 1.0e6 (abstract)"
+    validations:
+      required: true
+  - type: input
+    id: computed
+    attributes:
+      label: What PRAMANA computed
+      placeholder: "9.263e5"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Your hypothesis, if you have one
+      description: >-
+        Pareto point mismatch, a different physical error rate, a missing uncompute,
+        a repetition factor counted twice — anything that would localise the gap.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: >-
+            I have checked that the comparison is like for like — same optimisation
+            target (gate-optimised vs width-optimised), same error rate, same
+            repetition accounting.
+          required: true

@@ -1,19 +1,78 @@
+# ---------------------------------------------------------------------------
+# Rust
+# ---------------------------------------------------------------------------
 /target
 **/target
+*.rs.bk
 Cargo.lock.bak
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.eggs/
 .venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Node — the React console (frontend/) and the showcase site (site/)
+# ---------------------------------------------------------------------------
 node_modules/
-/verification/reports/*.json
-!/verification/reports/.gitkeep
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+vite.config.ts.timestamp-*.mjs
+npm-debug.log*
+yarn-error.log*
 
-/build
+# ---------------------------------------------------------------------------
+# Build outputs
+#
+# `build/` holds the compiled PyO3 extension and the figures `make figure`
+# regenerates. Everything in it is reproducible from source by a single
+# command, so committing it would only create a second source of truth.
+# ---------------------------------------------------------------------------
+/build/
 *.so
+*.dylib
+*.pyd
 *.db
+*.sqlite3
 
-/frontend/node_modules
-/frontend/dist
-*.png
-*.svg
-!docs/**/*.svg
+# ---------------------------------------------------------------------------
+# Verification reports
+#
+# `report.md` is committed deliberately: it is the evidence that the
+# reproduction harness passes, and a reviewer should be able to read it
+# without running anything. The JSON beside it is machine output and is
+# regenerated on every run, so it stays out.
+# ---------------------------------------------------------------------------
+/verification/reports/*.json
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# The original build specification
+#
+# Kept out of the tree deliberately — it is the prompt the project was built
+# from, not documentation of what it became. docs/ARCHITECTURE.md and
+# docs/ASSUMPTIONS.md are the maintained descriptions. Delete this rule if you
+# want it published.
+# ---------------------------------------------------------------------------
+/PRAMANA_BUILD_PROMPT.md

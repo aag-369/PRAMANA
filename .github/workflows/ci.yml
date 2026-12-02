@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
@@ -97,6 +105,27 @@ jobs:
       - run: cd frontend && npm ci
       - run: cd frontend && npm run build
 
+  site:
+    name: Site build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: cd site && npm ci
+      - name: Type-check and build
+        run: cd site && npm run build
+      # The page must stay statically prerenderable. If a change introduces a
+      # server component that does work per request, the deployment stops being a
+      # static artefact and starts being an application with an attack surface.
+      - name: Assert the page is still static
+        run: |
+          test -f site/.next/server/app/index.html \
+            || { echo "index.html missing: the page is no longer statically prerendered"; exit 1; }
+
   security:
     name: Dependency audit
     runs-on: ubuntu-latest
@@ -108,4 +137,13 @@ jobs:
           python-version: "3.11"
       - run: cargo install cargo-audit --locked
       - run: cargo audit
-      - run: pip install pip-audit && pip-audit -r <(pip freeze) || true
+      # The backend declares its dependencies in backend/pyproject.toml, so the
+      # environment is the thing to audit. Advisories are reported but do not fail
+      # the build: a transitive advisory with no reachable path should not block a
+      # correctness fix. Triage them as issues.
+      - name: Audit Python dependencies
+        continue-on-error: true
+        run: |
+          pip install pip-audit
+          pip install -e backend
+          pip-audit --desc

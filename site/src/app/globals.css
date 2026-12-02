@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ink: #070910;
+  --ink-2: #0c1018;
+  --bone: #e8ecf4;
+  --muted: #8b93a7;
+  --line: rgba(232, 236, 244, 0.1);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-feature-settings: "ss01", "cv05";
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A faint engineering grid. The system is a measuring instrument; the page should read like one. */
+.grid-field {
+  background-image:
+    linear-gradient(to right, rgba(232, 236, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 236, 244, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.grid-fade {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/*
+ * Entrance animation for the hero.
+ *
+ * Deliberately CSS rather than JavaScript. A declarative JS animation whose initial
+ * state is `opacity: 0` leaves the content invisible for good if the animation never
+ * starts — and on this page it did exactly that: the title, the standfirst and the
+ * statistics stayed at the server-rendered `opacity:0` after hydration, so the hero
+ * rendered as a lattice with no words on it.
+ *
+ * `animation-fill-mode: both` makes the final keyframe the resting state, so the worst
+ * failure available here is "appears without animating" rather than "never appears".
+ */
+@keyframes pramana-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-from, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: pramana-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline dividers that survive on both the deep ink and the lifted panels. */
+.hair {
+  border-color: var(--line);
+}
+
+.panel {
+  background:
+    linear-gradient(180deg, rgba(232, 236, 244, 0.035), rgba(232, 236, 244, 0.012));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.glow-teal {
+  box-shadow: 0 0 0 1px rgba(33, 145, 140, 0.25), 0 24px 70px -30px rgba(33, 145, 140, 0.55);
+}
+
+::selection {
+  background: rgba(94, 201, 98, 0.26);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070910;
+}
+::-webkit-scrollbar-thumb {
+  background: #232a3a;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #313b50;
+}

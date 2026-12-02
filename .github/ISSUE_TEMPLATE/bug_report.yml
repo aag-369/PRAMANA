@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in the code behaves incorrectly.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        If the problem is that a **computed figure looks wrong**, please use the
+        "Reproduction divergence" form instead — it asks for the things needed to
+        settle that question.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: >-
+        The exact commands. Please do not paste real private keys or a production
+        certificate inventory; a generated certificate reproduces almost everything.
+      placeholder: |
+        make bootstrap
+        PRAMANA_ROOT=. cargo run --release -p pramana-verify
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - pramana-units
+        - pramana-circuit
+        - pramana-qec
+        - pramana-hardware
+        - pramana-risk
+        - pramana-verify
+        - pramana-py / bindings
+        - backend / API
+        - frontend console
+        - site
+        - build, CI or tooling
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        OS:
+        rustc --version:
+        python --version:
+        node --version:
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran `make ci` and included any relevant failure output.
+        - label: This report contains no private key material and no real inventory data.
+          required: true

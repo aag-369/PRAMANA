@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "PRAMANA: Cryptographic Resource Estimation & Migration Triage Engine"
+message: >-
+  If you use PRAMANA in academic work, please cite it, and cite the
+  constructions it implements directly rather than citing this software
+  in their place. The papers are listed in NOTICE.
+type: software
+authors:
+  - family-names: Ghatak
+    given-names: Aayushman
+repository-code: "https://github.com/aag-369/PRAMANA"
+url: "https://pramana-sable.vercel.app"
+abstract: >-
+  PRAMANA computes, per cryptographic asset, the year that asset becomes
+  quantum-breakable. It synthesises the attack circuit rather than looking
+  up a published figure, costs the circuit's error correction across six
+  fault-tolerant architectures, fits hardware capability on verified
+  logical-qubit demonstrations with a schedule-slip prior, and resolves
+  Mosca's inequality against a distribution over the break year instead of
+  a single assumed Q-Day. Its estimator is validated by reproducing the
+  published figures of five papers through the same code path that serves a
+  live assessment.
+keywords:
+  - post-quantum cryptography
+  - quantum resource estimation
+  - Shor's algorithm
+  - surface code
+  - fault tolerance
+  - cryptographic agility
+  - cryptographic inventory
+  - Mosca inequality
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-03"

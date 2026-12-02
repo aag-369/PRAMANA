@@ -822,3 +822,54 @@ Three other findings worth flagging:
 - `residue.rs` (Chevignard–Fouque–Schrottenloher) and the `ShorFactoringG25` pipeline.
 - `grover_symmetric.rs` with the depth-limited analysis.
 - P3: `pramana-qec`, the `QecArchitecture` trait, and the surface-code model.
+
+---
+
+## P10 — the showcase site
+
+The engine now has a public face: `site/`, a Next.js 15 page deployed at
+<https://pramana-sable.vercel.app>.
+
+The rule for the site is the same as the rule for the engine. `site/src/data/pramana.ts` is
+the only data module, and every figure in it is output from a run — the reproduction table
+from `make verify`, the architecture spread from `make spread`, the elliptic-curve descent
+from `make ecdlp-descent`, the causal chain from `make exposure`, and the six-asset
+assessment that also produces `make figure`. Nothing on the page is an illustration of a
+result rather than the result.
+
+Two numbers on the site were corrected against the engine while it was being built, which is
+the point of generating them rather than writing them:
+
+- The prioritisation divergence is **Kendall τ = 0.3223, Spearman ρ = 0.3601 over six
+  assets**, not the τ = 0 that an earlier note recorded against a different certificate set.
+  The system's own interpretation string is quoted verbatim beside it.
+- Finding 02 is now a controlled experiment rather than a recollection. Running the same
+  P-256 asset through `shor_ecdlp_rnsl` and `shor_ecdlp_schrottenloher_2026` at the same
+  seed and sample count gives **7.216e10 → 8.937e7 total Toffoli (807×)** and a median break
+  year of **2042 → 2041**: one year, against three orders of magnitude in gates. The binding
+  constraint is the 1.6× reduction in logical qubits, which is why elliptic-curve exposure is
+  space-bound.
+
+### Divergences worth recording
+
+- **The publication SVG is not what the site serves.** `make figure` emits a white-stock
+  density ridgeline that is greyscale-safe for print. The site redraws the same assessment as
+  percentile bands in its own palette, because the paper figure is fixed-width and carries no
+  dark theme. The caption says so; the engine's figure remains the artefact of record.
+- **Fonts are linked, not inlined at build time.** `next/font/google` downloads faces during
+  the build, which makes the build depend on reaching Google's servers. The site links a
+  stylesheet instead and carries real fallback stacks, so the build is reproducible in a
+  sealed environment.
+- **Scroll reveals do not use `whileInView`.** IntersectionObserver only reports intersections
+  it observes between frames, so an anchor jump — which the site's own nav performs — could
+  leave a section invisible or a bar at zero width permanently. `useRevealed` compares the
+  element's rect against the viewport on each scroll instead. This was found by rendering the
+  deployed page and reading the computed widths out of the DOM, not by inspection: 32 of 38
+  bars were stuck at `width: 0px` after a single large scroll.
+
+### Still open
+
+- P6's cross-implementation check against Qualtran and the Azure Resource Estimator.
+- The Luo 2026 width-record pipeline.
+- The hybrid TLS demonstration, which needs liboqs.
+- Roetteler's sub-leading term, deliberately deferred; the harness reports the gap.

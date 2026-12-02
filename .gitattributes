@@ -1,0 +1,22 @@
+# Normalise line endings so a Windows checkout does not rewrite every file.
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.rs      text eol=lf
+*.py      text eol=lf
+*.ts      text eol=lf
+*.tsx     text eol=lf
+*.toml    text eol=lf
+*.md      text eol=lf
+
+*.png     binary
+*.jpg     binary
+*.ico     binary
+*.woff2   binary
+
+# Generated or vendored: keep these out of diffs and out of the language
+# statistics, so the repository is reported as what it actually is.
+Cargo.lock                     linguist-generated=true
+**/package-lock.json           linguist-generated=true
+verification/reports/report.md linguist-generated=true
+docs/paper/*.svg               linguist-generated=true
