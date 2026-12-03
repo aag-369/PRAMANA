@@ -22,7 +22,7 @@ description = "Cryptographic resource estimation and migration triage: computed 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-thiserror = "1"
+thiserror = "2"
 rand = "0.8"
 rand_chacha = "0.3"
 rand_distr = "0.4"
