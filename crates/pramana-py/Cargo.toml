@@ -16,4 +16,4 @@ pramana-circuit = { path = "../pramana-circuit" }
 pramana-qec = { path = "../pramana-qec" }
 pramana-hardware = { path = "../pramana-hardware" }
 pramana-risk = { path = "../pramana-risk" }
-pyo3 = { version = "0.20", features = ["extension-module"] }
+pyo3 = { version = "0.30", features = ["extension-module"] }
